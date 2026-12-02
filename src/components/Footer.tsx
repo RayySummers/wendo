@@ -17,17 +17,23 @@ export default function Footer() {
           <span className={styles.chinese}>让出海有温度</span>
         </div>
 
-        <nav className={styles.links} aria-label="Footer navigation">
-          {footerLinks.map((link) => (
-            <Link key={link.href} href={link.href} className={styles.link}>
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <div className={styles.meta}>
+          <nav className={styles.links} aria-label="Footer navigation">
+            {footerLinks.map((link) => (
+              <Link key={link.href} href={link.href} className={styles.link}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
-        <p className={styles.copyright}>
-          文渡Wendo © 2026
-        </p>
+          <p className={styles.copyright}>文渡Wendo © 2026</p>
+        </div>
+      </div>
+
+      <div className={styles.divider} />
+
+      <div className={styles.wordmarkWrap} aria-hidden="true">
+        <span className={styles.wordmark}>WENDO</span>
       </div>
     </footer>
   );

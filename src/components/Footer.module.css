@@ -1,18 +1,18 @@
 .footer {
   margin-top: auto;
-  padding: 48px 24px;
   background: var(--color-bg-footer);
   border-top: 1px solid rgba(255, 255, 255, 0.15);
+  overflow: hidden;
 }
 
 .inner {
   max-width: 1200px;
   margin: 0 auto;
+  padding: 56px 40px 0;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  text-align: center;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
 }
 
 .brand {
@@ -36,11 +36,16 @@
   font-family: var(--font-ui);
 }
 
+.meta {
+  text-align: right;
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 24px;
+  justify-content: flex-end;
+  gap: 8px 28px;
+  padding-top: 6px;
 }
 
 .link {
@@ -55,7 +60,91 @@
 }
 
 .copyright {
+  margin-top: 18px;
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.5);
   font-family: var(--font-ui);
+}
+
+.divider {
+  width: calc(100% - 80px);
+  max-width: 1120px;
+  height: 1px;
+  margin: 32px auto 0;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* 巨字半切：容器 overflow: hidden 把字形下缘切在页脚底边上。
+   字号随视口走（1440 下约 356px，刚好铺满一屏宽），容器高度用 em
+   跟着字号等比缩放，保证任何宽度下都是「半切」而不是整字悬空。 */
+.wordmarkWrap {
+  position: relative;
+  margin-top: 16px;
+  height: 0.758em; /* 1440 下约 270px */
+  overflow: hidden;
+  font-size: min(24.7vw, 356px);
+}
+
+.wordmark {
+  display: block;
+  font-family: var(--font-serif-en);
+  font-weight: 500;
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-align: center;
+  transform: translateY(-0.056em);
+  /* 亮度渐变：顶端近白，向下融进深蓝底色 */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.5) 40%,
+    rgba(255, 255, 255, 0.12) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .inner {
+    flex-direction: column;
+    gap: 20px;
+    padding: 40px 24px 0;
+  }
+
+  .meta {
+    text-align: left;
+  }
+
+  .links {
+    justify-content: flex-start;
+    gap: 8px 20px;
+    padding-top: 0;
+  }
+
+  .copyright {
+    margin-top: 12px;
+  }
+
+  .divider {
+    width: calc(100% - 48px);
+    margin-top: 24px;
+  }
+
+  /* 窄屏重算裁切比例：巨字相对更大、切得更深，
+     不再沿用桌面 0.758em 的容器高度 */
+  .wordmarkWrap {
+    margin-top: 14px;
+    height: 0.62em;
+    font-size: 25.4vw;
+  }
+
+  .wordmark {
+    transform: translateY(-0.04em);
+  }
 }
